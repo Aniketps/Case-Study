@@ -1,0 +1,46 @@
+<div class="page">
+  <app-page-header [title]="isEdit ? 'Edit Movie' : 'Add New Movie'"
+    [subtitle]="isEdit ? 'Update movie listing' : 'Add a new movie to a theater'">
+  </app-page-header>
+
+  <div class="form-card">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label>Movie Name *</label>
+          <input formControlName="movieName" placeholder="e.g. Attack on Titan: Final Season" [class.error]="f['movieName'].invalid && f['movieName'].touched" />
+          <span class="err" *ngIf="f['movieName'].invalid && f['movieName'].touched">Movie name is required</span>
+        </div>
+        <div class="form-group">
+          <label>Show Date & Time *</label>
+          <input type="datetime-local" formControlName="movieDate" [class.error]="f['movieDate'].invalid && f['movieDate'].touched" />
+          <span class="err" *ngIf="f['movieDate'].invalid && f['movieDate'].touched">Show date is required</span>
+        </div>
+        <div class="form-group">
+          <label>Ticket Price (₹) *</label>
+          <input formControlName="ticketPrice" placeholder="e.g. 290" [class.error]="f['ticketPrice'].invalid && f['ticketPrice'].touched" />
+          <span class="err" *ngIf="f['ticketPrice'].invalid && f['ticketPrice'].touched">Valid price required</span>
+        </div>
+        <div class="form-group full-width">
+          <label>Theater *</label>
+          <select formControlName="theaterId" [class.error]="f['theaterId'].invalid && f['theaterId'].touched">
+            <option value="">-- Select Theater --</option>
+            <option *ngFor="let t of theaters" [value]="t.theaterId">{{ t.theaterName }} — {{ t.city }}</option>
+          </select>
+          <span class="err" *ngIf="f['theaterId'].invalid && f['theaterId'].touched">Please select a theater</span>
+        </div>
+        <div class="form-group full-width">
+          <label>Poster URL (optional)</label>
+          <input formControlName="posterUrl" placeholder="storage/posters/movie.png" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" routerLink="/movies">Cancel</button>
+        <button type="submit" class="btn-primary" [disabled]="saving">
+          {{ saving ? 'Saving...' : (isEdit ? 'Update Movie' : 'Create Movie') }}
+        </button>
+      </div>
+    </form>
+  </div>
+  <app-toast [message]="toastMsg" [type]="toastType" [trigger]="toastTrigger"></app-toast>
+</div>

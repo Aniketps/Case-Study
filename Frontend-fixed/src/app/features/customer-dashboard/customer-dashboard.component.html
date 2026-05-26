@@ -1,0 +1,335 @@
+<div class="cust-layout" [class.sidebar-collapsed]="!sidebarOpen">
+
+  <!-- Sidebar -->
+  <aside class="cust-sidebar" [class.open]="sidebarOpen">
+    <div class="sidebar-top">
+      <div class="brand">
+        <span class="brand-icon"></span>
+        <span class="brand-name" *ngIf="sidebarOpen">TicketQueue</span>
+      </div>
+    </div>
+    <div class="user-card" *ngIf="sidebarOpen">
+      <div class="user-avatar">{{ user?.name?.[0] }}</div>
+      <div>
+        <div class="user-name">{{ user?.name }}</div>
+        <div class="user-role">Customer</div>
+      </div>
+    </div>
+    <nav class="cust-nav">
+      <a class="nav-item" [class.active]="activeSection==='home'" (click)="activeSection='home'">
+        <span></span><span *ngIf="sidebarOpen">Home</span>
+      </a>
+      <a class="nav-item" [class.active]="activeSection==='theaters'" (click)="activeSection='theaters'">
+        <span></span><span *ngIf="sidebarOpen">Theaters</span>
+      </a>
+      <a class="nav-item" [class.active]="activeSection==='movies'" (click)="activeSection='movies'">
+        <span></span><span *ngIf="sidebarOpen">Movies</span>
+      </a>
+      <a class="nav-item" [class.active]="activeSection==='mytickets'" (click)="activeSection='mytickets'">
+        <span></span><span *ngIf="sidebarOpen">Ticket in Process</span>
+      </a>
+      <a class="nav-item" [class.active]="activeSection==='history'" (click)="activeSection='history'">
+        <span></span><span *ngIf="sidebarOpen">History</span>
+      </a>
+      <a class="nav-item" [class.active]="activeSection==='profile'" (click)="activeSection='profile'">
+        <span></span><span *ngIf="sidebarOpen">Profile</span>
+      </a>
+      <a class="nav-item" [class.active]="activeSection==='support'" (click)="activeSection='support'">
+        <span></span><span *ngIf="sidebarOpen">Support & Help</span>
+      </a>
+      <a class="nav-item logout" (click)="logout()">
+        <span></span><span *ngIf="sidebarOpen">Logout</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <div class="cust-main">
+    <header class="cust-topbar">
+      <button class="toggle-btn" (click)="sidebarOpen = !sidebarOpen">☰</button>
+      <div class="topbar-title">
+        <ng-container [ngSwitch]="activeSection">
+          <span *ngSwitchCase="'home'">🏠 Welcome, {{ user?.name }}</span>
+          <span *ngSwitchCase="'theaters'">🏛️ Theaters</span>
+          <span *ngSwitchCase="'movies'">🎥 Movies</span>
+          <span *ngSwitchCase="'mytickets'">🎟️ Ticket in Process</span>
+          <span *ngSwitchCase="'history'">📋 Booking History</span>
+          <span *ngSwitchCase="'profile'">👤 My Profile</span>
+          <span *ngSwitchCase="'support'">🆘 Support & Help</span>
+        </ng-container>
+      </div>
+      <span class="cust-badge">CUSTOMER</span>
+    </header>
+
+    <main class="cust-content">
+
+      <!-- HOME -->
+      <div *ngIf="activeSection === 'home'" class="section-home">
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-icon" style="background:#e3f2fd">🎥</div>
+            <div><div class="stat-num">{{ movies.length }}</div><div class="stat-lbl">Movies Available</div></div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:#f3e5f5">🏛️</div>
+            <div><div class="stat-num">{{ theaters.length }}</div><div class="stat-lbl">Theaters</div></div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:#e8f5e9">🎟️</div>
+            <div><div class="stat-num">{{ myTickets.length }}</div><div class="stat-lbl">My Bookings</div></div></div>
+          <div class="stat-card"><div class="stat-icon" style="background:#fff3e0">✅</div>
+            <div><div class="stat-num">{{ allocatedTickets.length }}</div><div class="stat-lbl">Confirmed</div></div></div>
+        </div>
+        <h3 class="section-title">Book a Ticket</h3>
+        <div class="movies-grid">
+          <div class="movie-card" *ngFor="let m of movies">
+            <div class="movie-poster">🎬</div>
+            <div class="movie-info">
+              <div class="movie-name">{{ m.movieName }}</div>
+              <div class="movie-meta">🏛️ {{ getTheaterName(m.theaterId) }}</div>
+              <div class="movie-meta">📍 {{ getTheaterCity(m.theaterId) }}</div>
+              <div class="movie-meta">🕐 {{ formatDate(m.movieDate) }}</div>
+              <div class="movie-price">₹{{ m.ticketPrice }}</div>
+            </div>
+            <button class="btn-book" (click)="bookTicket(m.movieId)">🎟️ Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- THEATERS -->
+      <div *ngIf="activeSection === 'theaters'" class="section-theaters">
+        <div class="theater-grid">
+          <div class="theater-card" *ngFor="let t of theaters; let i = index">
+            <div class="theater-top"><span class="t-icon">🏛️</span><span class="t-id">{{ i + 1 }}</span></div>
+            <h3>{{ t.theaterName }}</h3>
+            <p>📍 {{ t.landMark }}</p>
+            <p>🏙️ {{ t.city }}, {{ t.state }}</p>
+            <p>📮 {{ t.pinCode }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOVIES -->
+      <div *ngIf="activeSection === 'movies'">
+        <div class="movies-grid">
+          <div class="movie-card" *ngFor="let m of movies">
+            <div class="movie-poster">🎬</div>
+            <div class="movie-info">
+              <div class="movie-name">{{ m.movieName }}</div>
+              <div class="movie-meta">🏛️ {{ getTheaterName(m.theaterId) }}</div>
+              <div class="movie-meta">🕐 {{ formatDate(m.movieDate) }}</div>
+              <div class="movie-price">₹{{ m.ticketPrice }}</div>
+            </div>
+            <button class="btn-book" (click)="bookTicket(m.movieId)">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TICKET IN PROCESS -->
+      <div *ngIf="activeSection === 'mytickets'">
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Movie</th>
+                <th>Seat</th>
+                <th>Booked On</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Payment</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let t of myTickets; let i = index">
+                <td><span class="id-badge">{{ i + 1 }}</span></td>
+                <td><strong>{{ getMovieName(t.movieId) }}</strong></td>
+                <td>{{ t.sitNo || '—' }}</td>
+                <td>{{ formatDate(t.dateOfCreation) }}</td>
+                <td><span class="price-tag">₹{{ getMoviePrice(t.movieId) }}</span></td>
+                <td><app-status-badge [status]="t.status"></app-status-badge></td>
+                <td>
+                  <span class="paid-badge" *ngIf="isPaid(t.requestId)">✅ Paid</span>
+                  <button class="btn-pay" *ngIf="!isPaid(t.requestId) && t.status === 'confirmed' || t.status === 'approved'" (click)="openPayment(t)">
+                    💳 Pay Now
+                  </button>
+                  <span class="text-muted" *ngIf="!isPaid(t.requestId) && t.status !== 'confirmed'">—</span>
+                </td>
+                <td>
+                  <button class="btn-cancel-ticket" *ngIf="t.status === 'confirmed' || t.status === 'approved' && !isPaid(t.requestId)" (click)="confirmCancel(t.requestId)">Cancel</button>
+                  <span class="text-muted" *ngIf="t.status !== 'confirmed' || isPaid(t.requestId)">—</span>
+                </td>
+              </tr>
+              <tr *ngIf="myTickets.length === 0">
+                <td colspan="8" class="empty">No tickets booked yet. Browse movies and book!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- HISTORY -->
+      <div *ngIf="activeSection === 'history'">
+        <app-customer-history></app-customer-history>
+      </div>
+
+      <!-- PROFILE -->
+      <div *ngIf="activeSection === 'profile'">
+        <app-customer-profile></app-customer-profile>
+      </div>
+
+      <!-- SUPPORT -->
+      <div *ngIf="activeSection === 'support'">
+        <app-customer-support></app-customer-support>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ══════════════════ PAYMENT MODAL ══════════════════ -->
+<div class="pay-overlay" *ngIf="showPaymentModal" (click)="showPaymentModal=false">
+  <div class="pay-box" (click)="$event.stopPropagation()">
+
+    <div class="pay-header">
+      <div class="pay-header-left">
+        <div class="pay-logo">💳</div>
+        <div>
+          <h3>Secure Payment</h3>
+          <p>CineBook Payment Gateway</p>
+        </div>
+      </div>
+      <button class="close-btn" (click)="showPaymentModal=false">✕</button>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="pay-summary">
+      <div class="summary-title">Order Summary</div>
+      <div class="pay-row">
+        <span>Movie</span>
+        <strong>{{ getMovieName(payingTicket?.movieId) }}</strong>
+      </div>
+      <div class="pay-row">
+        <span>Seat No.</span>
+        <strong>{{ payingTicket?.sitNo || 'A1' }}</strong>
+      </div>
+      <div class="pay-row">
+        <span>Ticket Price</span>
+        <strong>₹{{ payingMoviePrice }}</strong>
+      </div>
+      <div class="pay-row">
+        <span>Convenience Fee</span>
+        <strong>₹10</strong>
+      </div>
+      <div class="pay-row total-row">
+        <span>Total Amount</span>
+        <strong class="amount">₹{{ +payingMoviePrice + 10 }}</strong>
+      </div>
+    </div>
+
+    <!-- Payment Methods -->
+    <div class="pay-methods">
+      <p class="pay-label">Select Payment Method</p>
+      <div class="method-grid">
+        <div class="method-card" [class.selected]="payMethod==='upi'" (click)="payMethod='upi'">
+          <span></span><span>UPI</span>
+        </div>
+        <div class="method-card" [class.selected]="payMethod==='card'" (click)="payMethod='card'">
+          <span></span><span>Debit/Credit Card</span>
+        </div>
+        <div class="method-card" [class.selected]="payMethod==='netbanking'" (click)="payMethod='netbanking'">
+          <span></span><span>Net Banking</span>
+        </div>
+        <div class="method-card" [class.selected]="payMethod==='wallet'" (click)="payMethod='wallet'">
+          <span></span><span>Wallet</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPI -->
+    <div class="pay-input-section" *ngIf="payMethod==='upi'">
+      <label>Enter UPI ID</label>
+      <div class="input-with-icon">
+        <span></span>
+        <input [(ngModel)]="upiId" placeholder="yourname&#64;upi" />
+      </div>
+      <div class="upi-apps">
+        <div class="upi-app" (click)="upiId='yourname@paytm'"><span></span> Paytm</div>
+        <div class="upi-app" (click)="upiId='yourname@ybl'"><span></span> PhonePe</div>
+        <div class="upi-app" (click)="upiId='yourname@okaxis'"><span></span> GPay</div>
+        <div class="upi-app" (click)="upiId='yourname@upi'"><span></span> BHIM</div>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="pay-input-section" *ngIf="payMethod==='card'">
+      <label>Cardholder Name</label>
+      <div class="input-with-icon">
+        <span>👤</span>
+        <input [(ngModel)]="cardName" placeholder="Name on card" />
+      </div>
+      <label>Card Number</label>
+      <div class="input-with-icon">
+        <span>💳</span>
+        <input [(ngModel)]="cardNumber" placeholder="1234  5678  9012  3456" maxlength="19" />
+      </div>
+      <div class="card-row">
+        <div>
+          <label>Expiry Date</label>
+          <input [(ngModel)]="cardExpiry" placeholder="MM / YY" maxlength="5" />
+        </div>
+        <div>
+          <label>CVV</label>
+          <input [(ngModel)]="cardCvv" placeholder="•••" maxlength="3" type="password" />
+        </div>
+      </div>
+      <div class="card-brands">
+        <span>VISA</span><span>MasterCard</span><span>RuPay</span><span>AmEx</span>
+      </div>
+    </div>
+
+    <!-- Net Banking -->
+    <div class="pay-input-section" *ngIf="payMethod==='netbanking'">
+      <label>Select Your Bank</label>
+      <div class="bank-grid">
+        <div class="bank-card" [class.selected]="selectedBank==='sbi'" (click)="selectedBank='sbi'">SBI</div>
+        <div class="bank-card" [class.selected]="selectedBank==='hdfc'" (click)="selectedBank='hdfc'">HDFC</div>
+        <div class="bank-card" [class.selected]="selectedBank==='icici'" (click)="selectedBank='icici'">ICICI</div>
+        <div class="bank-card" [class.selected]="selectedBank==='axis'" (click)="selectedBank='axis'">Axis</div>
+        <div class="bank-card" [class.selected]="selectedBank==='kotak'" (click)="selectedBank='kotak'">Kotak</div>
+        <div class="bank-card" [class.selected]="selectedBank==='pnb'" (click)="selectedBank='pnb'">PNB</div>
+      </div>
+    </div>
+
+    <!-- Wallet -->
+    <div class="pay-input-section" *ngIf="payMethod==='wallet'">
+      <label>Select Wallet</label>
+      <div class="wallet-grid">
+        <div class="method-card" [class.selected]="selectedWallet==='paytm'" (click)="selectedWallet='paytm'">
+          <span></span><span>Paytm</span>
+        </div>
+        <div class="method-card" [class.selected]="selectedWallet==='phonepe'" (click)="selectedWallet='phonepe'">
+          <span></span><span>PhonePe</span>
+        </div>
+        <div class="method-card" [class.selected]="selectedWallet==='gpay'" (click)="selectedWallet='gpay'">
+          <span></span><span>GPay</span>
+        </div>
+        <div class="method-card" [class.selected]="selectedWallet==='amazon'" (click)="selectedWallet='amazon'">
+          <span></span><span>Amazon Pay</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pay Button -->
+    <div class="pay-footer">
+      <div class="secure-tag">100% Secure & Encrypted Payment</div>
+      <button class="btn-pay-now" (click)="processPayment()" [disabled]="!payMethod || paying">
+        <span *ngIf="!paying">Pay ₹{{ +payingMoviePrice + 10 }}</span>
+        <span *ngIf="paying" class="paying-anim">⏳ Processing Payment...</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<app-confirm-modal [visible]="showCancelConfirm" title="Cancel Ticket"
+  message="Are you sure you want to cancel this ticket?" confirmLabel="Yes, Cancel"
+  (confirmed)="cancelTicket()" (cancelled)="showCancelConfirm = false">
+</app-confirm-modal>
+<app-toast [message]="toastMsg" [type]="toastType" [trigger]="toastTrigger"></app-toast>

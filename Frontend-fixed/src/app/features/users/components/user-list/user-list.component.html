@@ -1,0 +1,63 @@
+<div class="page">
+  <app-page-header title="Users" subtitle="Manage registered users" actionLabel="Add User" (actionClicked)="routeTo('/users/new')"></app-page-header>
+
+  <div class="toolbar">
+    <input class="search-input" placeholder="🔍 Search by name, phone, city..." [(ngModel)]="searchTerm" />
+    <span class="count">{{ filtered.length }} users</span>
+  </div>
+
+  <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+  <div class="card" *ngIf="!loading">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Contact</th>
+          <th>City</th>
+          <th>State</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of filtered">
+          <td><span class="id-badge">{{ user.userId }}</span></td>
+          <td>
+            <div class="user-info">
+              <div class="avatar">{{ user.firstName[0] }}{{ user.lastName[0] }}</div>
+              <div>
+                <div class="name">{{ user.firstName }} {{ user.lastName }}</div>
+              </div>
+            </div>
+          </td>
+          <td>{{ user.contactNo }}</td>
+          <td>{{ user.city }}</td>
+          <td>{{ user.state }}</td>
+          <td><app-status-badge [status]="user.role"></app-status-badge></td>
+          <td>
+            <div class="actions">
+              <a [routerLink]="['/users/edit', user.userId]" class="btn-icon edit" title="Edit">✏️</a>
+              <button class="btn-icon delete" (click)="confirmDelete(user.userId)" title="Delete">🗑️</button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="filtered.length === 0">
+          <td colspan="7" class="empty">No users found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <app-confirm-modal
+    [visible]="showConfirm"
+    title="Delete User"
+    message="Are you sure you want to permanently delete this user?"
+    confirmLabel="Delete"
+    (confirmed)="onDeleteConfirmed()"
+    (cancelled)="showConfirm = false">
+  </app-confirm-modal>
+
+  <app-toast [message]="toastMsg" [type]="toastType" [trigger]="toastTrigger"></app-toast>
+</div>

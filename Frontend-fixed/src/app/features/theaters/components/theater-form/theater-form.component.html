@@ -1,0 +1,49 @@
+<div class="page">
+  <app-page-header [title]="isEdit ? 'Edit Theater' : 'Add New Theater'"
+    [subtitle]="isEdit ? 'Update theater details' : 'Register a new theater location'">
+  </app-page-header>
+
+  <div class="form-card">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label>Theater Name *</label>
+          <input formControlName="theaterName" placeholder="e.g. PVR Cinemas" [class.error]="f['theaterName'].invalid && f['theaterName'].touched" />
+          <span class="err" *ngIf="f['theaterName'].invalid && f['theaterName'].touched">Theater name is required</span>
+        </div>
+        <div class="form-group full-width">
+          <label>Landmark *</label>
+          <input formControlName="landMark" placeholder="Nearest landmark" [class.error]="f['landMark'].invalid && f['landMark'].touched" />
+          <span class="err" *ngIf="f['landMark'].invalid && f['landMark'].touched">Landmark is required</span>
+        </div>
+        <div class="form-group">
+          <label>City *</label>
+          <input formControlName="city" placeholder="City" [class.error]="f['city'].invalid && f['city'].touched" />
+          <span class="err" *ngIf="f['city'].invalid && f['city'].touched">City is required</span>
+        </div>
+        <div class="form-group">
+          <label>State *</label>
+          <input formControlName="state" placeholder="State" [class.error]="f['state'].invalid && f['state'].touched" />
+          <span class="err" *ngIf="f['state'].invalid && f['state'].touched">State is required</span>
+        </div>
+        <div class="form-group">
+          <label>Country *</label>
+          <input formControlName="country" placeholder="Country" [class.error]="f['country'].invalid && f['country'].touched" />
+          <span class="err" *ngIf="f['country'].invalid && f['country'].touched">Country is required</span>
+        </div>
+        <div class="form-group">
+          <label>PIN Code *</label>
+          <input formControlName="pinCode" placeholder="6-digit PIN code" [class.error]="f['pinCode'].invalid && f['pinCode'].touched" />
+          <span class="err" *ngIf="f['pinCode'].invalid && f['pinCode'].touched">Valid 6-digit PIN required</span>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" routerLink="/theaters">Cancel</button>
+        <button type="submit" class="btn-primary" [disabled]="saving">
+          {{ saving ? 'Saving...' : (isEdit ? 'Update Theater' : 'Create Theater') }}
+        </button>
+      </div>
+    </form>
+  </div>
+  <app-toast [message]="toastMsg" [type]="toastType" [trigger]="toastTrigger"></app-toast>
+</div>

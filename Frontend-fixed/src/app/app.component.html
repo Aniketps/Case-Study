@@ -1,0 +1,34 @@
+<!-- Admin shell (only for /admin routes) -->
+<ng-container *ngIf="showAdminShell">
+  <div class="app-container" [class.sidebar-collapsed]="!sidebarOpen">
+    <aside class="sidebar" [class.open]="sidebarOpen">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon"></span>
+          <span class="logo-text" *ngIf="sidebarOpen">TicketQueue Admin</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a routerLink="/admin" routerLinkActive="active" class="nav-item"><span class="nav-icon"></span><span class="nav-label" *ngIf="sidebarOpen">Dashboard</span></a>
+        <a routerLink="/users" routerLinkActive="active" class="nav-item"><span class="nav-icon"></span><span class="nav-label" *ngIf="sidebarOpen">Users</span></a>
+        <a routerLink="/theaters" routerLinkActive="active" class="nav-item"><span class="nav-icon"></span><span class="nav-label" *ngIf="sidebarOpen">Theaters</span></a>
+        <a routerLink="/movies" routerLinkActive="active" class="nav-item"><span class="nav-icon"></span><span class="nav-label" *ngIf="sidebarOpen">Movies</span></a>
+        <a routerLink="/tickets" routerLinkActive="active" class="nav-item"><span class="nav-icon"></span><span class="nav-label" *ngIf="sidebarOpen">Ticket Requests</span></a>
+        <a routerLink="/cancellations" routerLinkActive="active" class="nav-item"><span class="nav-icon"></span><span class="nav-label" *ngIf="sidebarOpen">Cancellations</span></a>
+      </nav>
+    </aside>
+    <div class="main-content">
+      <header class="topbar">
+        <button class="toggle-btn" (click)="toggleSidebar()">{{ sidebarOpen ? '◀' : '▶' }}</button>
+        <div class="topbar-title">Admin Panel</div>
+        <span class="badge-admin">ADMIN</span>
+      </header>
+      <main class="page-content"><router-outlet></router-outlet></main>
+    </div>
+  </div>
+</ng-container>
+
+<!-- Auth pages, Customer dashboard, Theater dashboard — full screen, no admin shell -->
+<ng-container *ngIf="!showAdminShell">
+  <router-outlet></router-outlet>
+</ng-container>

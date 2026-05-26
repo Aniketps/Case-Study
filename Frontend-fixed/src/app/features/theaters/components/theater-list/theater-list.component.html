@@ -1,0 +1,40 @@
+<div class="page">
+  <app-page-header title="Theaters" subtitle="Manage theater locations" actionLabel="Add Theater" (actionClicked)="router.navigate(['/theaters/new'])"></app-page-header>
+
+  <div class="toolbar">
+    <input class="search-input" placeholder="🔍 Search theaters..." [(ngModel)]="searchTerm" />
+    <span class="count">{{ filtered.length }} theaters</span>
+  </div>
+
+  <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+  <div class="grid" *ngIf="!loading">
+    <div class="theater-card" *ngFor="let t of filtered">
+      <div class="theater-header">
+        <div class="theater-icon">🏛️</div>
+        <div class="theater-id">{{ t.theaterId }}</div>
+      </div>
+      <h3>{{ t.theaterName }}</h3>
+      <div class="theater-meta">
+        <div class="meta-row">📍 {{ t.landMark }}</div>
+        <div class="meta-row">🏙️ {{ t.city }}, {{ t.state }}</div>
+        <div class="meta-row">🌍 {{ t.country }} · {{ t.pinCode }}</div>
+      </div>
+      <div class="theater-actions">
+        <a [routerLink]="['/theaters/edit', t.theaterId]" class="btn-edit">✏️ Edit</a>
+        <button class="btn-delete" (click)="confirmDelete(t.theaterId)">🗑️ Delete</button>
+      </div>
+    </div>
+    <div class="empty-state" *ngIf="filtered.length === 0">
+      <div>🏛️</div>
+      <p>No theaters found.</p> 
+    </div>
+  </div>
+
+  <app-confirm-modal [visible]="showConfirm" title="Delete Theater"
+    message="Are you sure you want to delete this theater? This cannot be undone."
+    (confirmed)="onDeleteConfirmed()" (cancelled)="showConfirm = false">
+  </app-confirm-modal>
+
+  <app-toast [message]="toastMsg" [type]="toastType" [trigger]="toastTrigger"></app-toast>
+</div>

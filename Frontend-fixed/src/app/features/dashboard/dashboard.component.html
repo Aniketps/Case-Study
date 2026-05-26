@@ -1,0 +1,112 @@
+<div class="dashboard">
+  <app-page-header title="Dashboard" subtitle="Theater Booking System — Overview"></app-page-header>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#e3f2fd">👥</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ stats.users }}</div>
+        <div class="stat-label">Total Users</div>
+      </div>
+      <a routerLink="/users" class="stat-link">View </a>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#f3e5f5">🏛️</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ stats.theaters }}</div>
+        <div class="stat-label">Theaters</div>
+      </div>
+      <a routerLink="/theaters" class="stat-link">View →</a>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#fff3e0">🎥</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ stats.movies }}</div>
+        <div class="stat-label">Movies Listed</div>
+      </div>
+      <a routerLink="/movies" class="stat-link">View →</a>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#e8f5e9">🎟️</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ stats.requests }}</div>
+        <div class="stat-label">Ticket Requests</div>
+      </div>
+      <a routerLink="/tickets" class="stat-link">View →</a>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#e0f7fa">✅</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ stats.allocations }}</div>
+        <div class="stat-label">Allocated</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#fce4ec">❌</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ stats.cancellations }}</div>
+        <div class="stat-label">Cancellations</div>
+      </div>
+      <a routerLink="/cancellations" class="stat-link">View →</a>
+    </div>
+  </div>
+
+  <div class="tables-row">
+    <div class="card">
+      <div class="card-header">
+        <h2>Recent Ticket Requests</h2>
+        <a routerLink="/tickets">View all →</a>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Movie</th>
+            <th>Seat</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of recentRequests">
+            <td>{{ r.requestId }}</td>
+            <td>User {{ r.userID }}</td>
+            <td>Movie {{ r.movieId }}</td>
+            <td>{{ r.sitNo || '—' }}</td>
+            <td><app-status-badge [status]="r.status"></app-status-badge></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Recent Cancellations</h2>
+        <a routerLink="/cancellations">View all →</a>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Movie</th>
+            <th>Seat</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of recentCancellations">
+            <td>{{ c.canceledId }}</td>
+            <td>User {{ c.userID }}</td>
+            <td>Movie {{ c.movieId }}</td>
+            <td>{{ c.sitNo }}</td>
+            <td><app-status-badge [status]="c.status"></app-status-badge></td>
+          </tr>
+          <tr *ngIf="recentCancellations.length === 0">
+            <td colspan="5" class="empty">No cancellations yet</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

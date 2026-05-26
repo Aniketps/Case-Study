@@ -1,0 +1,64 @@
+<div class="auth-page">
+  <div class="auth-left">
+    <div class="brand">
+      <div class="brand-logo"></div>
+      <h1>TicketQueue</h1>
+      <p>Movie Ticket Exchange & Queue System</p>
+    </div>
+    <div class="features">
+      <div class="feature-item"><span>▪</span><span>Browse latest movies</span></div>
+      <div class="feature-item"><span>▪</span><span>Book tickets instantly</span></div>
+      <div class="feature-item"><span>▪</span><span>Find theaters near you</span></div>
+      <div class="feature-item"><span>▪</span><span>Easy cancellations</span></div>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2>Customer Login</h2>
+        <p>Welcome back! Sign in to your account</p>
+      </div>
+
+      <div class="error-box" *ngIf="error">⚠️ {{ error }}</div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input formControlName="contactNo" placeholder="Enter 10-digit mobile number"
+            [class.error]="f['contactNo'].invalid && f['contactNo'].touched" />
+          <span class="err" *ngIf="f['contactNo'].invalid && f['contactNo'].touched">Valid 10-digit number required</span>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <input [type]="showPassword ? 'text' : 'password'" formControlName="password"
+              placeholder="Enter your password" [class.error]="f['password'].invalid && f['password'].touched" />
+            <button type="button" class="eye-btn" (click)="showPassword = !showPassword">
+              {{ showPassword ? '👁️‍🗨️' : '👁️‍🗨️' }}
+            </button>
+          </div>
+          <span class="err" *ngIf="f['password'].invalid && f['password'].touched">Password is required</span>
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="loading">
+          <span *ngIf="!loading">Sign In</span>
+          <span *ngIf="loading" class="spinner-inline">⏳ Signing in...</span>
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>OR</span></div>
+
+      <div class="auth-links">
+        <p>Don't have an account? <a routerLink="/auth/customer-register">Register here</a></p>
+        <p>Are you a Theater? <a routerLink="/auth/theater-login">Theater Login →</a></p>
+      </div>
+
+      <!-- <div class="demo-hint">
+        <strong>Demo credentials:</strong><br>
+        Phone: <code>9876543210</code> &nbsp; Password: <code>Pass&#64;123</code>
+      </div> -->
+    </div>
+  </div>
+</div>

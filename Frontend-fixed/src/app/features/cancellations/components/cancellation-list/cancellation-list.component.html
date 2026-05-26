@@ -1,0 +1,59 @@
+<div class="page">
+  <app-page-header title="Cancellations" subtitle="Manage all cancellation requests"
+    actionLabel="New Cancellation" (actionClicked)="router.navigate(['/cancellations/new'])">
+  </app-page-header>
+
+  <div class="toolbar">
+    <div class="filter-tabs">
+      <button [class.active]="filterStatus === ''" (click)="filterStatus = ''">All</button>
+      <button [class.active]="filterStatus === 'IN QUEUE'" (click)="filterStatus = 'IN QUEUE'">In Queue</button>
+      <button [class.active]="filterStatus === 'CANCELED'" (click)="filterStatus = 'CANCELED'">Canceled</button>
+      <button [class.active]="filterStatus === 'REJECTED'" (click)="filterStatus = 'REJECTED'">Rejected</button>
+    </div>
+    <span class="count">{{ filtered.length }} requests</span>
+  </div>
+
+  <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+  <div class="card" *ngIf="!loading">
+    <table>
+      <thead>
+        <tr>
+          <th>#ID</th>
+          <th>User</th>
+          <th>Movie</th>
+          <th>Seat</th>
+          <th>Ticket Image</th>
+          <th>Requested On</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of filtered">
+          <td><span class="id-badge">#{{ c.canceledId }}</span></td>
+          <td>{{ getUserName(c.userID) }}</td>
+          <td>{{ getMovieName(c.movieId) }}</td>
+          <td>{{ c.sitNo }}</td>
+          <td><span class="ticket-url" [title]="c.ticketImageUrl">{{ c.ticketImageUrl | slice:0:28 }}...</span></td>
+          <td>{{ formatDate(c.dateOfCreation) }}</td>
+          <td><app-status-badge [status]="c.status"></app-status-badge></td>
+          <td>
+            <div class="actions" *ngIf="c.status === 'IN QUEUE'">
+              <button class="btn-approve" (click)="updateStatus(c.canceledId, 'CANCELED')"
+                [disabled]="updatingId === c.canceledId">✅ Approve</button>
+              <button class="btn-reject" (click)="updateStatus(c.canceledId, 'REJECTED')"
+                [disabled]="updatingId === c.canceledId">❌ Reject</button>
+            </div>
+            <span *ngIf="c.status !== 'IN QUEUE'" class="finalized">—</span>
+          </td>
+        </tr>
+        <tr *ngIf="filtered.length === 0">
+          <td colspan="8" class="empty">No cancellation requests found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <app-toast [message]="toastMsg" [type]="toastType" [trigger]="toastTrigger"></app-toast>
+</div>

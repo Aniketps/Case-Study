@@ -1,0 +1,57 @@
+<div class="page">
+  <app-page-header title="Ticket Requests" subtitle="Manage all ticket booking requests"
+    actionLabel="New Request" (actionClicked)="router.navigate(['/tickets/new'])">
+  </app-page-header>
+
+  <div class="toolbar">
+    <div class="filter-tabs">
+      <button [class.active]="filterStatus === ''" (click)="filterStatus = ''">All</button>
+      <button [class.active]="filterStatus === 'IN QUEUE'" (click)="filterStatus = 'IN QUEUE'">In Queue</button>
+      <button [class.active]="filterStatus === 'ALLOCATED'" (click)="filterStatus = 'ALLOCATED'">Allocated</button>
+      <button [class.active]="filterStatus === 'REJECTED'" (click)="filterStatus = 'REJECTED'">Rejected</button>
+    </div>
+    <span class="count">{{ filtered.length }} requests</span>
+  </div>
+
+  <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+  <div class="card" *ngIf="!loading">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>Movie</th>
+          <th>Seat</th>
+          <th>Requested On</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of filtered">
+          <td><span class="id-badge">{{ t.requestId }}</span></td>
+          <td>{{ getUserName(t.userID) }}</td>
+          <td>{{ getMovieName(t.movieId) }}</td>
+          <td>{{ t.sitNo || '—' }}</td>
+          <td>{{ formatDate(t.dateOfCreation) }}</td>
+          <td><app-status-badge [status]="t.status"></app-status-badge></td>
+          <td>
+            <div class="actions" *ngIf="t.status === 'IN QUEUE'">
+              <button class="btn-allocate" (click)="updateStatus(t.requestId, 'ALLOCATED')"
+                [disabled]="updatingId === t.requestId">✅ Allocate</button>
+              <button class="btn-reject" (click)="updateStatus(t.requestId, 'REJECTED')"
+                [disabled]="updatingId === t.requestId">❌ Reject</button>
+            </div>
+            <span *ngIf="t.status !== 'IN QUEUE'" class="finalized">—</span>
+          </td>
+        </tr>
+        <tr *ngIf="filtered.length === 0">
+          <td colspan="7" class="empty">No ticket requests found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <app-toast [message]="toastMsg" [type]="toastType" [trigger]="toastTrigger"></app-toast>
+</div>

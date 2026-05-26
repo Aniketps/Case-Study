@@ -1,0 +1,49 @@
+<div class="page">
+  <app-page-header [title]="isEdit ? 'Edit User' : 'Add New User'" [subtitle]="isEdit ? 'Update user profile details' : 'Register a new user account'"></app-page-header>
+
+  <div class="form-card">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input formControlName="firstName" placeholder="Enter first name" [class.error]="f['firstName'].invalid && f['firstName'].touched" />
+          <span class="err" *ngIf="f['firstName'].invalid && f['firstName'].touched">First name is required</span>
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input formControlName="lastName" placeholder="Enter last name" [class.error]="f['lastName'].invalid && f['lastName'].touched" />
+          <span class="err" *ngIf="f['lastName'].invalid && f['lastName'].touched">Last name is required</span>
+        </div>
+        <div class="form-group">
+          <label>Contact Number *</label>
+          <input formControlName="contactNo" placeholder="10-digit mobile number" [class.error]="f['contactNo'].invalid && f['contactNo'].touched" />
+          <span class="err" *ngIf="f['contactNo'].invalid && f['contactNo'].touched">Valid 10-digit number required</span>
+        </div>
+        <div class="form-group">
+          <label>City *</label>
+          <input formControlName="city" placeholder="City of residence" [class.error]="f['city'].invalid && f['city'].touched" />
+          <span class="err" *ngIf="f['city'].invalid && f['city'].touched">City is required</span>
+        </div>
+        <div class="form-group">
+          <label>State *</label>
+          <input formControlName="state" placeholder="State of residence" [class.error]="f['state'].invalid && f['state'].touched" />
+          <span class="err" *ngIf="f['state'].invalid && f['state'].touched">State is required</span>
+        </div>
+        <div class="form-group">
+          <label>Password {{ isEdit ? '' : '*' }}</label>
+          <input type="password" formControlName="password" placeholder="Min 8 chars, 1 uppercase, 1 symbol" [class.error]="f['password'].invalid && f['password'].touched" />
+          <span class="err" *ngIf="f['password'].invalid && f['password'].touched">Min 8 characters required</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" routerLink="/users">Cancel</button>
+        <button type="submit" class="btn-primary" [disabled]="saving">
+          {{ saving ? 'Saving...' : (isEdit ? 'Update User' : 'Create User') }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <app-toast [message]="toastMsg" [type]="toastType" [trigger]="toastTrigger"></app-toast>
+</div>

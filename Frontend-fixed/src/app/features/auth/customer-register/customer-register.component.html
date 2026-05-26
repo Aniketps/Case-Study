@@ -1,0 +1,85 @@
+<div class="auth-page">
+  <div class="auth-left">
+    <div class="brand">
+      <div class="brand-logo">🎬</div>
+      <h1>TicketQueue</h1>
+      <p>Join thousands of movie lovers today</p>
+    </div>
+    <div class="features">
+      <div class="feature-item"><span>▫️</span><span>Browse latest movies</span></div>
+      <div class="feature-item"><span>▫️</span><span>Book tickets instantly</span></div>
+      <div class="feature-item"><span>▫️</span><span>Find theaters near you</span></div>
+      <div class="feature-item"><span>▫️</span><span>Easy cancellations</span></div>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2>Create Account</h2>
+        <p>Register to start booking movie tickets</p>
+      </div>
+
+      <div class="error-box" *ngIf="error">⚠️ {{ error }}</div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input formControlName="firstName" placeholder="First name"
+              [class.error]="f['firstName'].invalid && f['firstName'].touched" />
+            <span class="err" *ngIf="f['firstName'].invalid && f['firstName'].touched">Required</span>
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input formControlName="lastName" placeholder="Last name"
+              [class.error]="f['lastName'].invalid && f['lastName'].touched" />
+            <span class="err" *ngIf="f['lastName'].invalid && f['lastName'].touched">Required</span>
+          </div>
+          <div class="form-group full-width">
+            <label>Phone Number *</label>
+            <input formControlName="contactNo" placeholder="10-digit mobile number"
+              [class.error]="f['contactNo'].invalid && f['contactNo'].touched" />
+            <span class="err" *ngIf="f['contactNo'].invalid && f['contactNo'].touched">Valid 10-digit number required</span>
+          </div>
+          <div class="form-group">
+            <label>City *</label>
+            <input formControlName="city" placeholder="Your city"
+              [class.error]="f['city'].invalid && f['city'].touched" />
+            <span class="err" *ngIf="f['city'].invalid && f['city'].touched">Required</span>
+          </div>
+          <div class="form-group">
+            <label>State *</label>
+            <input formControlName="state" placeholder="Your state"
+              [class.error]="f['state'].invalid && f['state'].touched" />
+            <span class="err" *ngIf="f['state'].invalid && f['state'].touched">Required</span>
+          </div>
+          <div class="form-group">
+            <label>Password *</label>
+            <input type="password" formControlName="password" placeholder="Min 8 characters"
+              [class.error]="f['password'].invalid && f['password'].touched" />
+            <span class="err" *ngIf="f['password'].invalid && f['password'].touched">Min 8 characters required</span>
+          </div>
+          <div class="form-group">
+            <label>Confirm Password *</label>
+            <input type="password" formControlName="confirmPassword" placeholder="Repeat password"
+              [class.error]="f['confirmPassword'].touched && form.errors?.['mismatch']" />
+            <span class="err" *ngIf="f['confirmPassword'].touched && form.errors?.['mismatch']">Passwords do not match</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="loading">
+          <span *ngIf="!loading">Create Account</span>
+          <span *ngIf="loading">⏳ Registering...</span>
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>OR</span></div>
+
+      <div class="auth-links">
+        <p>Already have an account? <a routerLink="/auth/customer-login">Sign In</a></p>
+        <p>Are you a Theater? <a routerLink="/auth/theater-login">Theater Login →</a></p>
+      </div>
+    </div>
+  </div>
+</div>
